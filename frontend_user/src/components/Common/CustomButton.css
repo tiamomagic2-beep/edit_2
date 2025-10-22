@@ -1,0 +1,13 @@
+.custom-button {
+  width: 48%;
+  max-width: 400px;
+  padding: 15px 24px;
+  border-radius: 8px;
+  border: 1px solid;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-size: 0.75rem;
+  font-weight: 400;
+}

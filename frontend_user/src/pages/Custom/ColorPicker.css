@@ -1,0 +1,303 @@
+/* ColorPicker.css */
+.color-picker {
+  width: 280px;
+  max-width: 90vw;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+/* Header with buttons */
+.color-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.color-picker-title {
+  color: #f3f3f3;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.color-picker-button {
+  background: none;
+  border: none;
+  color: #f0f0f0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.color-picker-button:hover {
+  background-color: #f3f3f3;
+  color: #333333;
+}
+
+.color-picker-button.cancel {
+  color: #ff5f5f;
+}
+
+.color-picker-button.confirm {
+  color: #6aac47;
+  font-weight: 600;
+}
+
+/* CMYK Dropdown */
+.cmyk-dropdown {
+  margin-bottom: 16px;
+}
+
+.cmyk-dropdown-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #272727;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cmyk-dropdown-label {
+  color: #f3f3f3;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cmyk-dropdown-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-preview-small {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+}
+
+.dropdown-arrow {
+  width: 16px;
+  height: 16px;
+  color: #d1d5db;
+}
+
+/* Sliders */
+.sliders-container {
+  margin-bottom: 24px;
+}
+
+.slider-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.slider-label {
+  width: 48px;
+  color: #f3f3f3;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.slider-track-container {
+  flex: 1;
+  margin: 0 12px;
+  position: relative;
+}
+
+.slider-track {
+  height: 20px;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid #e5e7eb;
+}
+
+.slider-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+
+.slider-thumb {
+  position: absolute;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  background-color: white;
+  border: 2px solid #374151;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: translateX(-8px);
+  pointer-events: none;
+}
+
+.slider-value {
+  width: 40px;
+  color: #6b7280;
+  font-size: 14px;
+  text-align: right;
+  font-weight: 500;
+}
+
+/* Responsive design for mobile and app environments */
+@media (max-width: 320px) {
+  .color-picker {
+    width: 100%;
+    max-width: 100vw;
+    padding: 16px;
+  }
+  
+  .palette-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+  }
+  
+  .palette-color {
+    height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .color-picker {
+    width: 100%;
+    max-width: 95vw;
+    padding: 18px;
+  }
+  
+  .palette-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+}
+
+/* Ensure no overflow in any container */
+.color-picker * {
+  box-sizing: border-box;
+}
+
+.palette-container {
+  margin-bottom: 16px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.palette-title {
+  color: #f3f3f3;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.palette-color {
+  width: 100%;
+  height: 32px;
+  border-radius: 6px;
+  border: 1.5px solid #343434;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+
+.palette-color:hover {
+  border-color: #9ca3af;
+  transform: scale(1.05);
+}
+
+.palette-color:focus {
+  outline: none;
+  border-color: #374151;
+  box-shadow: 0 0 0 3px rgba(55, 65, 81, 0.1);
+}
+
+.palette-color.selected {
+  border-color: #374151;
+  border-width: 3px;
+  box-shadow: 0 0 0 3px rgba(55, 65, 81, 0.1);
+}
+
+
+/* Hover effects */
+.cmyk-dropdown-content:hover {
+  background-color: #343434;
+  border-color: #d1d5db;
+}
+
+/* Focus styles for accessibility */
+.slider-input:focus + .slider-thumb {
+  box-shadow: 0 0 0 3px rgba(55, 65, 81, 0.1);
+}
+
+/* Modal styles for integration */
+.color-picker-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.color-picker-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.color-picker-container {
+  position: relative;
+  z-index: 10;
+}
+
+/* Color picker trigger button in carousel */
+.color-picker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb, #d1d5db, #9ca3af);
+  color: #374151;
+  border: 2px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.color-picker-trigger:hover {
+  border-color: #9ca3af;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Remove gradient animation keyframes */

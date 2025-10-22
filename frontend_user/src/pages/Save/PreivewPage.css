@@ -1,0 +1,58 @@
+.preview-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f9f9f9;
+}
+
+/* 지도 뷰포트 */
+.preview-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;         /* 스크롤바 제거 */
+  touch-action: none;       /* 터치 제스처 브라우저 기본 동작 차단 */
+  overscroll-behavior: none;/* 상위 스크롤 전파/바운스 방지 */
+}
+
+.scroll-content {
+  flex: 1;
+  height: 100%;
+  overflow-y: scroll;
+  padding-right: 30px;
+  position: relative;
+}
+
+/* 이미지 + 오버레이를 묶는 래퍼 */
+.canvas-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.preview-buttons {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px;
+  background: #ffffff;
+  border-top: 1px solid #e0e0e0;
+}
+
+.preview-img {
+  display: block;
+  max-width: none;
+  max-height: none;
+}
+
+#CanvasStage {
+  display: block;
+  max-width: none;
+  max-height: none;
+}
+
+/* 텍스트/이미지 레이어 */
+.preview-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10;
+}

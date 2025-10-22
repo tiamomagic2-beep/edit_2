@@ -1,0 +1,243 @@
+.editor-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  height: auto;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.editor-overlay.closing {
+  animation: fadeOut 0.3s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.editor-button-fixed {
+  position: fixed;
+  /* top: 16px; */
+  right: 16px;
+  display: flex;
+  gap: 8px;
+
+  /* 키보드 동작에 따른 UI 트랜지션 */
+  transition: top 0.25s ease-in-out;
+}
+
+.editor-button-fixed button {
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #fff;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 500;
+}
+
+.editor-button-fixed button:first-child {
+  background: rgba(255, 255, 255, 0.3);
+  color: #333;
+}
+
+.editor-textarea-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: textareaSlideIn 0.3s ease-in-out;
+}
+
+.editor-textarea-container.closing {
+  animation: textareaSlideOut 0.3s ease-in-out forwards;
+}
+
+@keyframes textareaSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes textareaSlideOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+.editor-textarea-floating {
+  position: relative;
+  width: 80%;
+  min-height: 100px;
+  padding: 10px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: #fff;
+  text-align: center;
+  line-height: 1.6;
+  caret-color: #fff;
+}
+
+.editor-fontsize-slider {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  height: 150px;
+  width: 8px;
+  writing-mode: vertical;
+  -webkit-appearance: slider-vertical;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 옵션 버튼 그룹 */
+.option-button-group {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  /* bottom은 inline style */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 4px 4px;
+  border-radius: 8px;
+}
+
+.option-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* pill 위에선 투명 배경, hover/active 시 강조 */
+  background: #4e4e4e;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.option-button:hover {
+  background: #4a9eaf;
+  color: white;
+}
+
+.option-button.active {
+  background: #4a9eaf;
+  color: white;
+}
+
+.this-icon {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  color: #b5b5b5;
+  overflow: visible;
+
+  /* transition: fill 0.25s; */
+}
+
+.option-button:hover .this-icon,
+.option-button.active .this-icon {
+  color: #ffffff;
+}
+
+/* 옵션 캐러셀 */
+.option-carousel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  /* background: #4e4e4e; */
+  padding: 6px 10px;
+  border-radius: 12px;
+  max-width: 90%;
+  /* bottom은 inline style */
+}
+
+.option-carousel button {
+  padding: 4px 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.option-carousel button.active {
+  background: #4a9eaf;
+  border-color: #4a9eaf;
+}
+
+.color-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 100%;
+  border: 1px solid #eee;
+  cursor: pointer;
+}
+
+/* 삭제 버튼 래퍼 */
+.delete-button-wrapper {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  /* bottom은 inline style */
+}
+
+.delete-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.delete-button img {
+  width: 24px;
+  height: 24px;
+}
+
+/* 키보드 동작에 따른 UI 트랜지션 */
+.option-button-group,
+.option-carousel,
+.delete-button-wrapper {
+  transition: bottom 0.2s ease-in-out;
+}

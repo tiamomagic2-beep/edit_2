@@ -1,0 +1,90 @@
+.onboarding-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+  height: 100vh;
+  overflow-y: auto;
+  max-width: 430px;
+  margin: auto;
+  padding-top: 15%;
+  box-sizing: border-box;
+
+  /* ✅ 스크롤바 숨기기 */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+.onboarding-container::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.onboarding-image {
+  width: 90%;
+  max-width: 430px;
+  margin-bottom: 2rem;
+  padding-bottom: 10%;
+  padding-top: 5%;
+}
+
+.onboarding-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4d535c;
+  margin-bottom: 1rem;
+  letter-spacing: -0.05rem;
+}
+
+.onboarding-description {
+  font-size: 1rem;
+  text-align: center;
+  margin-bottom: 0.9rem;
+  font-weight: 700;
+  line-height: 135%;
+  white-space: pre-line;
+  letter-spacing: -0.05rem;
+  color: #4d535c;
+  padding-bottom: 7%;
+}
+
+.onboarding-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #4a9eaf;
+  opacity: 40%;
+  transition: background-color 0.3s;
+}
+
+.dot.active {
+  background-color: #4a9eaf;
+  width: 8px;
+  height: 8px;
+  opacity: 100%;
+}
+
+.onboarding-button {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1rem 2rem;
+  background-color: #4a9eaf;
+  color: white;
+  font-size: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 90%;
+  max-width: 400px;
+  z-index: 10;
+}
